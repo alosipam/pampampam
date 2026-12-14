@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homestuck</title>
+<style>
+  :root { color-scheme: light; }
+  html { overflow-y: scroll; }
+  body {
+    margin: 0;
+    background: #eeeeee;
+    color: #000;
+    font-family: "Courier New", Courier, monospace;
+    text-align: center;
+  }
+  #wrap { width: 650px; max-width: 100%; margin: 0 auto; padding: 10px 8px 40px; box-sizing: content-box; }
+  h1 { font-size: 26px; margin: 10px 0 14px; }
+
+  /* ÁREA DE IMAGEN: 650 x 450 px */
+  #panel {
+    width: 650px; height: 450px; max-width: 100%;
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  #panel img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  #panel .vacio { color: #999; font-size: 18px; }
+
+  #texto { margin: 36px 20px 0; font-size: 15px; line-height: 1.35; }
+  #texto p { margin: 0 0 16px; }
+
+  #nav { text-align: left; margin: 38px 0 0 26px; font-size: 26px; }
+  #nav a { cursor: pointer; text-decoration: underline; }
+  #nav a:link { color: #0000ee; }
+  #nav a:visited { color: #551a8b; }
+  #nav a:hover { color: #000; }
+
+  #pie { margin-top: 44px; text-align: left; margin-left: 28px; font-size: 11px; font-weight: bold; }
+  #pie a { color: #0000ee; cursor: pointer; text-decoration: underline; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <h1 id="titulo">Homestuck</h1>
+  <div id="panel"></div>
+  <div id="texto"></div>
+  <div id="nav"></div>
+  <div id="pie">
+    <a id="guardar">Save Game</a> |
+    <a id="cargar">Load Game</a> |
+    <a id="borrar">Delete Game Data</a>
+  </div>
+</div>
+
+<script>
+
+const TITULO = "wen están balaceando en tu calle y tienes que quedarte escondido en tu casa porque así murió un tío mío: atrapado en casa";
+
+const PAGINAS = [
+  {
+    titulo: "wen están balaceando en tu calle y tienes que quedarte escondido en tu casa porque así murió un tío mío: atrapado en casa",
+    musica: "tiki.mp3",
+    volumen: 0,
+    img: "pam.gif",
+    texto: [
+      "ALO SI",
+      "BROOOOO MIRA SOY UNA PÁGINA WEB",
+      "no solo hice una página sobre conejos obesos",
+       "como t quedas",
+       "seguro que así 😯",
+      "llamando a todos los larpers digan presente",
+      "presente jijiji lmao lol me meo"
+    ],
+    enlace: "hi tler"
+  },
+
+  {
+    titulo: "qe",
+    musica: "tiki.mp3",
+    volumen: 0.2,
+    img: "go.gif",
+    texto: ["me convertí en gifs como ese de arriba wtf hermano que haces"],
+    enlace: "??????????????"
+  },
+  {
+    titulo: "para pam",
+    musica: "love.mp3",
+    volumen: 0.9,
+    img: "pam2.gif",
+    texto: ["PAMMMMMMM",
+    "alguna sentiste que el día pasa muy rápido cuando no quieres que suceda?",
+    "es esa la sensación que experimento cuando pasamos el rato juntos, si no fueras pam y fueras otra persona o antipam, me iría a ver furros sin ropa en mi casa",
+  "pasar el rato contigo es muy agradable, cómodo y divertido, y desde el fondo de mi corazón vro te digo que eres una increíble persona"
+],
+    enlace: "gracias vro te voy a yapear mil soles ahora mismo"
+  },
+  {
+    titulo: "para sam",
+    img: "sam.gif",
+    texto: ["sam maldito estas palabras son para ti",
+      "me caga de risa la cara de ese perro",
+      "mira",
+      "🤣🤣😂",
+      "ya ves",
+      "sobre todo cuando saca su lengua así tipo rosadita 😝😝", 
+      "encima le ganó en moggeo a mi conejo vro como es eso",
+      "lo mejor de ese perro es que es excesivamente guapo y lo sabe mostrando su looksmaxxing siempre que detecta una cámara",
+  
+       "lo peor es cuando se lame sus bolas mentira eso es lo mejor"
+    ],
+    enlace: "😏😏😏😏😏😏"
+  },
+  {
+    titulo: "descansa en paz andy",
+    musica: "tecla.mp3",
+    img: "caca.gif",
+    texto: ["ola",
+    "A continuación",
+    "Gracias",
+    "PAM",
+    "es un acrónimo de",
+    "Persona",
+    "Anti",
+    "Mnegros",
+    "VROOOOOO",
+      "ME ENCANTÓ CREAR A SON Y AL FRISK ESE FEO, ADORO JUGAR ROBLOX CONTIGO Y HACERTE DIBUJOS, STICKERS, PINTARTE ALGO O HABLARTE ES KADSGJADKSJJGSDKG INCREIBLEMENTE AGRADABLE",
+      "GRACIASSSGRACIASSGRACIASPORLOSLLAVEROS",
+      "gracias por el floradinn está muy lindo me lo quiero comer pero recuerdo que no puedo porq yo solo como kaka y eso es oro"
+
+    ],
+    enlace: "vuela alto🕊"
+  },
+  {
+    titulo: "me",
+    musica: "me.mp3",
+    volumen: 0.7,
+    img: "majin.jpg",
+    texto: ["me"],
+    enlace: "me"
+  },
+  {
+    titulo: "comejo",
+    musica: "day.mp3",
+    
+
+    img: "conejo.gif",
+    texto: ["Un comejo tenía un peso totalmente normal, se corría siempre que podía, y escuchaba canciones de josé josé mientras cargaba su celular que parecía tener menos de 10% de batería."],
+    enlace: "maldito"
+  },
+  {
+    titulo: "comejo y gato",
+    img: "cat.gif",
+    texto: ["Hasta que un día conoció a un gato, el comejo vio al gato y no pensó nada porque no pensaba, solo se sentía cómodo y se quedó con el gato, así fue como engordó porq no hizo ejercicio y se volvió un obeso, pero no le molestaba, hasta se le veía más contento."],
+    enlace: "tuins"
+  },
+  
+  
+  {
+    titulo: "para una linda flor",
+    img: "flor.jpg",
+    texto: ["Eres absolutamente hermosa, me encanta verte siempre que puedo, de la forma más pura que hay",
+     "Estoy muy enamorado de ti",
+     "omg",
+     "Estoy completamente encantado con tu forma de ser, tmb de las cosas que se te ocurren, me gusta como puedes ser tan buena escuchando y a la vez hablar con una voz tan linda",
+    "Y me gustas tú"],
+    enlace: ">"
+  },
+  {
+    titulo: "en medio de un gran pastizal",
+    img: "pastizal.gif",
+    texto: ["La vrd es q escribo esto con una enorme incertidumbre sobre lo que puedas pensar y sentir al leerlo, pienso en que te podría entristecer la posibilidad de que hablar ya no sea lo mismo, pero honestamente necesitaba decirtelo de alguna forma y la encontré"],
+    enlace: ">"
+  },
+  {
+    titulo: "que recordaré siempre",
+    img: "fl.jpg",
+    texto: ["OLA PAM",
+    "Luego de leer lo anterior, realmente no quiero que te sientas presionada a responder algo sobre esto, ya me has hecho sentir muy feliz y será un recuerdo muy lindo de todas formas",
+    "He tenido oportunidades para decirte lo que siento por completo, y siendo honesto, no las aproveché por miedo a cambiar incómodamente un momento divertido por una confensión emocional",
+      "Espero no haber mandado esto en un mal momento, no quiero q te sientas mal si es que mis sentimientos no son correspondidos, no es tu responsabilidad y puedo pasar por eso, así que no te preocupes por mí, me haces muy feliz"
+    ],
+    enlace: "Hay una página más"
+  },
+  {
+    titulo: "ola pam",
+    img: "fin2.gif",
+    texto: ["Sea cuál sea el futuro de nuestra amistad",
+     "pam",
+     
+     "Realmente te quiero mucho, gracias por leerlo hasta el final y gracias por ser mi amiga"],
+    enlace: ">"
+  },
+
+];
+/* ===================== FIN DE LA ZONA EDITABLE ===================== */
+
+const $ = id => document.getElementById(id);
+let actual = 0;
+
+/* ===== MÚSICA ===== */
+const audio = new Audio();
+audio.loop = true;
+let pista = "";
+
+// Busca la última canción definida en esta página o en una anterior
+function musicaPara(n) {
+  for (let i = n; i >= 0; i--) {
+    if (PAGINAS[i].musica !== undefined) return PAGINAS[i].musica;
+  }
+  return "";
+}
+
+function ponerMusica(src) {
+  if (src === "stop") src = "";
+  if (src === pista) return;          // misma canción: que siga sonando
+  pista = src;
+  audio.pause();
+  if (!src) return;
+  audio.src = src;
+  audio.currentTime = 0;
+  audio.play().catch(() => {
+    // el navegador la bloqueó: la iniciamos con el primer clic o tecla
+    const iniciar = () => { if (pista) audio.play().catch(() => {}); };
+    document.addEventListener("click", iniciar, { once: true });
+    document.addEventListener("keydown", iniciar, { once: true });
+  });
+}
+
+function mostrar(n) {
+  n = Math.max(0, Math.min(PAGINAS.length - 1, n));
+  actual = n;
+  const p = PAGINAS[n];
+  ponerMusica(musicaPara(n));
+  audio.volume = volumenPara(n);
+  function volumenPara(n) {
+  for (let i = n; i >= 0; i--) {
+    if (PAGINAS[i].volumen !== undefined) return PAGINAS[i].volumen;
+    if (PAGINAS[i].musica !== undefined) return 1;  // canción nueva sin volumen: máximo
+  }
+  return 1;
+}
+
+
+  $("titulo").textContent = p.titulo || TITULO;
+  document.title = p.titulo || TITULO;
+
+  const panel = $("panel");
+  panel.innerHTML = "";
+  if (p.img) {
+    const im = new Image();
+    im.alt = "";
+    im.src = p.img;
+    panel.appendChild(im);
+  } else {
+    panel.innerHTML = '<span class="vacio">650 × 450</span>';
+  }
+
+  $("texto").innerHTML = "";
+  (p.texto || []).forEach(t => {
+    const el = document.createElement("p");
+    el.textContent = t;
+    $("texto").appendChild(el);
+  });
+
+  const nav = $("nav");
+  nav.innerHTML = "";
+  if (p.enlace && n < PAGINAS.length - 1) {
+    nav.append("> ");
+    const a = document.createElement("a");
+    a.textContent = p.enlace;
+    a.href = "#" + (n + 2);
+    nav.appendChild(a);
+  }
+}
+
+function ir(n) {
+  location.hash = "#" + (n + 1);   // #1 = primera página
+  window.scrollTo(0, 0);
+}
+
+function desdeHash() {
+  const n = parseInt(location.hash.slice(1), 10);
+  mostrar(isNaN(n) ? 0 : n - 1);
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", desdeHash);
+
+/* Guardar / cargar progreso (funciona al abrir el archivo en tu navegador) */
+const KEY = "homestuck_plantilla_pagina";
+$("guardar").onclick = () => { try { localStorage.setItem(KEY, actual); alert("Partida guardada."); } catch (e) {} };
+$("cargar").onclick  = () => { try { const v = localStorage.getItem(KEY); if (v !== null) ir(parseInt(v, 10)); } catch (e) {} };
+$("borrar").onclick  = () => { try { localStorage.removeItem(KEY); alert("Datos borrados."); } catch (e) {} };
+
+desdeHash();
+</script>
+</body>
+</html>
